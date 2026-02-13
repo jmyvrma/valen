@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Proposal for Gauri 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        max-width: 400px;
+        width: 90%;
+        animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+        0% {transform: scale(0.5); opacity: 0;}
+        100% {transform: scale(1); opacity: 1;}
+    }
+
+    h1 {
+        color: #ff3f6c;
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: space-around;
+        position: relative;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff3f6c;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255,63,108,0.4);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #ddd;
+        color: black;
+        position: absolute;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .success {
+        animation: pop 1s ease;
+    }
+
+    .heart {
+        position: fixed;
+        color: red;
+        font-size: 20px;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(0); opacity: 1;}
+        100% {transform: translateY(-800px); opacity: 0;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Hey Gauri 💕</h1>
+    <p>Roses are red 🌹,  
+       Sky is blue 💙,  
+       Life is boring 😴,  
+       Without dates with you 😍</p>
+
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💖</button>
+        <button id="noBtn">NO 🙄</button>
+    </div>
+</div>
+
+<div class="card hidden success" id="successCard">
+    <h1>YAYYYYY 😍💖</h1>
+    <p>Gauri just made me the happiest person alive 🥹❤️</p>
+    <h2>Valentine = Locked 🔐💘</h2>
+    <p>Now you owe me chocolates 🍫 + hugs 🤗 + selfies 🤳 + unlimited love ❤️</p>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const successCard = document.getElementById("successCard");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 250 - 125;
+        const y = Math.random() * 250 - 125;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        card.classList.add("hidden");
+        successCard.classList.remove("hidden");
+        createHearts();
+    });
+
+    function createHearts() {
+        for(let i = 0; i < 50; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.bottom = "-20px";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
